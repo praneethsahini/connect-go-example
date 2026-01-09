@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package addnumbers.v1;
+
+message AddNumbersRequest {
+  int32 num1 = 1;
+  int32 num2 = 2;
+}
+
+message AddNumbersResponse {
+  int32 resp = 1;
+}
+
+service AddNumbersService {
+  rpc AddNumbers(AddNumbersRequest) returns (AddNumbersResponse) {}
+}

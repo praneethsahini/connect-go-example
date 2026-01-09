@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package status.v1;
+
+message StatusRequest {
+  string idempotency_key = 1;
+}
+
+message StatusResponse {
+  int32 resp = 1;
+}
+
+service StatusService {
+  rpc Status(StatusRequest) returns (StatusResponse) {}
+}

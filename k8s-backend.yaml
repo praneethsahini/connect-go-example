@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connect-go-backend
+  labels:
+    app: connect-go-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: connect-go-backend
+  template:
+    metadata:
+      labels:
+        app: connect-go-backend
+    spec:
+      containers:
+        - name: backend
+          # Using local image for Docker Desktop Kubernetes
+          image: connect-go-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+             tcpSocket:
+               port: 8080
+             initialDelaySeconds: 5
+             periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: connect-go-backend
+  labels:
+    app: connect-go-backend
+spec:
+  selector:
+    app: connect-go-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: ClusterIP
+
+
